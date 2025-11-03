@@ -1,0 +1,125 @@
+INTRODUCTION :
+       The Lost and Found System is a Java-based application designed to help users report and search for lost or found items. The system aims to bridge the gap between people who have lost belongings and those who have found them. It provides an organized and digital way to store item details, user contact information, and retrieval status. The system uses core OOP concepts like classes, objects, inheritance, and file handling.
+
+OBJECTIVE :
+	To develop an efficient platform for reporting lost and found items.
+	To apply Object-Oriented Programming principles using Java.
+	To provide an easy way to add, search, and delete lost/found records.
+	To ensure user-friendly interaction through a console or GUI interface.
+	To maintain records securely using file or database storage.
+
+SYSTEM REQUIREMENTS AND SETUP :
+	HARDWARE REQUIREMENT:
+•	Processor: Intel i3 or higher
+•	RAM: 4 GB minimum
+•	Storage: 500 MB free space
+
+	SOFTWARE REQUIREMENT:
+•	Operating System: Windows / macOS / Linux
+•	IDE: Eclipse / NetBeans / IntelliJ IDEA
+•	JDK Version: Java SE 8 or higher
+
+	SETUP STEPS:
+•	 Install JDK and configure environment variables.
+•	2. Open the project in an IDE.
+•	3. Compile and run the main Java file.
+•	4. Ensure text file/database connection is set up correctly.
+PROCEDURE :
+	 Create main classes such as Item, LostItem, FoundItem, and User.
+	 Implement inheritance and polymorphism to manage item types.
+	 Add methods for adding, searching, and displaying item details.
+	 Store data using file handling or a local database.
+	 Test the system with sample inputs and validate outputs.
+
+CODE :
+  import java.util.*;
+  class Item {
+    String name, description, location, date;
+    Item(String name, String description, String location, String date) {
+        this.name = name;
+        this.description = description;
+        this.location = location;
+        this.date = date;}
+    void display() {
+        System.out.println("Name: " + name);
+        System.out.println("Description: " + description);
+        System.out.println("Location: " + location);
+        System.out.println("Date: " + date);}}
+class LostItem extends Item {
+    LostItem(String name, String description, String location, String date) {
+        super(name, description, location, date);}}
+class FoundItem extends Item {
+    FoundItem(String name, String description, String location, String date) {
+        super(name, description, location, date); }}
+public class LostAndFoundSystem {
+    static Scanner sc = new Scanner(System.in);
+    static ArrayList<Item> lostList = new ArrayList<>();
+    static ArrayList<Item> foundList = new ArrayList<>();
+ public static void main(String[] args) {
+        int choice;
+        do {
+            System.out.println("\n--- LOST AND FOUND SYSTEM ---");
+            System.out.println("1. Add Lost Item");
+            System.out.println("2. Add Found Item");
+            System.out.println("3. Search Item");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+            switch (choice) {
+                case 1: addLostItem(); break;
+                case 2: addFoundItem(); break;
+                case 3: searchItem(); break;
+                case 4: System.out.println("Exiting..."); break;
+                default: System.out.println("Invalid choice!");
+            }
+        } while (choice != 4);
+    }
+     static void addLostItem() {
+        System.out.print("Enter item name: ");
+        String name = sc.nextLine();
+        System.out.print("Enter description: ");
+        String desc = sc.nextLine();
+        System.out.print("Enter location: ");
+        String loc = sc.nextLine();
+        System.out.print("Enter date: ");
+        String date = sc.nextLine();
+        lostList.add(new LostItem(name, desc, loc, date));
+        System.out.println("Lost item added successfully!");
+    }
+    static void addFoundItem() {
+        System.out.print("Enter item name: ");
+        String name = sc.nextLine();
+        System.out.print("Enter description: ");
+        String desc = sc.nextLine();
+        System.out.print("Enter location: ");
+        String loc = sc.nextLine();
+        System.out.print("Enter date: ");
+        String date = sc.nextLine();
+        foundList.add(new FoundItem(name, desc, loc, date));
+        System.out.println("Found item added successfully!");
+    }
+     static void searchItem() {
+        System.out.print("Enter item name to search: ");
+        String name = sc.nextLine();
+        boolean found = false;
+        System.out.println("\nSearching Lost Items...");
+        for (Item i : lostList) {
+            if (i.name.equalsIgnoreCase(name)) {
+                i.display();
+                found = true;}}
+ System.out.println("\nSearching Found Items...");
+for (Item i : foundList) {
+            if (i.name.equalsIgnoreCase(name)) {
+                i.display();
+                found = true;}}
+if (!found)
+            System.out.println("No matching item found!");}}
+
+
+
+
+                                    
+
+
+
